@@ -1,0 +1,68 @@
+<view class="container">
+  <!-- 卦象信息 -->
+  <view class="gua-info card">
+    <view class="gua-row">
+      <text class="gua-tag">月卦</text>
+      <text class="gua-val">{{monthGua.name}}</text>
+      <text class="gua-meaning">{{monthGua.meaning}}</text>
+    </view>
+    <view class="gua-row">
+      <text class="gua-tag">日卦</text>
+      <text class="gua-val">{{dayGua.name}}</text>
+      <text class="gua-meaning">{{dayGua.meaning}}</text>
+    </view>
+    <view class="gua-row gua-row-final">
+      <text class="gua-tag gua-tag-final">终卦</text>
+      <text class="gua-val gua-val-final">{{finalGua.name}}</text>
+      <text class="gua-meaning">{{finalGua.meaning}}</text>
+    </view>
+  </view>
+
+  <!-- 补充说明 -->
+  <view class="note-card card">
+    <view class="note-title">补充说明（可选）</view>
+    <textarea
+      class="note-input"
+      maxlength="50"
+      placeholder="补充你想问的具体问题，最多50字..."
+      value="{{userNote}}"
+      bindinput="onNoteInput"
+    />
+    <view class="note-count">{{userNote.length}}/50</view>
+  </view>
+
+  <!-- 积分 & 开始按钮 -->
+  <view class="start-section">
+    <view class="credits-info">
+      <text class="credits-icon">◆</text>
+      <text class="credits-num">{{credits}}</text>
+      <text class="credits-label">积分 · AI解卦消耗5积分</text>
+    </view>
+    <button class="btn-primary" bindtap="onStartAI" disabled="{{loading}}">
+      {{loading ? 'AI解读中...' : '开始AI解卦'}}
+    </button>
+  </view>
+
+  <!-- AI结果 -->
+  <view class="result-card card" wx:if="{{aiResult}}">
+    <view class="result-title">AI趣味解读</view>
+    <view class="result-body">
+      <text>{{aiResult}}</text>
+    </view>
+  </view>
+
+  <!-- 加载动画 -->
+  <view class="loading-section" wx:if="{{loading}}">
+    <view class="loading-dots">
+      <view class="dot"></view>
+      <view class="dot"></view>
+      <view class="dot"></view>
+    </view>
+    <text class="loading-text">AI正在为你解读卦象...</text>
+  </view>
+
+  <!-- 小提示 -->
+  <view class="hint-bar">
+    <text>{{hint}}</text>
+  </view>
+</view>

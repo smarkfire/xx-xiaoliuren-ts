@@ -1,0 +1,89 @@
+<view class="container">
+  <!-- 积分栏 -->
+  <view class="credits-bar">
+    <text class="credits-icon">◆</text>
+    <text class="credits-num">{{credits}}</text>
+    <text class="credits-label">积分</text>
+    <view class="credits-earn" bindtap="onWatchVideoTap">
+      <text>看视频+3</text>
+    </view>
+    <button class="credits-share" open-type="share">
+      <text>分享+1</text>
+    </button>
+  </view>
+
+  <!-- 三卦展示 -->
+  <view class="gua-card card">
+    <view class="gua-title">起卦结果</view>
+
+    <!-- 月卦 -->
+    <view class="gua-item">
+      <view class="gua-badge gua-month">月卦</view>
+      <view class="gua-info">
+        <text class="gua-name">{{monthGua.name}}</text>
+        <text class="gua-label">看整体背景</text>
+      </view>
+      <text class="gua-meaning">{{monthGua.meaning}}</text>
+    </view>
+
+    <view class="divider"></view>
+
+    <!-- 日卦 -->
+    <view class="gua-item">
+      <view class="gua-badge gua-day">日卦</view>
+      <view class="gua-info">
+        <text class="gua-name">{{dayGua.name}}</text>
+        <text class="gua-label">看发展过程</text>
+      </view>
+      <text class="gua-meaning">{{dayGua.meaning}}</text>
+    </view>
+
+    <view class="divider"></view>
+
+    <!-- 终卦（高亮） -->
+    <view class="gua-item gua-final-item">
+      <view class="gua-badge gua-final">终卦</view>
+      <view class="gua-info">
+        <text class="gua-name gua-name-final">{{finalGua.name}}</text>
+        <text class="gua-label">看最终结果</text>
+      </view>
+      <text class="gua-meaning">{{finalGua.meaning}}</text>
+    </view>
+  </view>
+
+  <!-- 基础解读 -->
+  <view class="text-card card">
+    <view class="text-header">
+      <text class="text-category">{{categoryName}}·基础解读</text>
+    </view>
+    <view class="text-body">
+      <text>{{text}}</text>
+    </view>
+    <view class="text-hint">
+      <text>{{hint}}</text>
+    </view>
+  </view>
+
+  <!-- AI解卦按钮 -->
+  <view class="ai-section">
+    <view class="ai-btn {{canAI ? '' : 'ai-btn-disabled'}}" bindtap="onAITap">
+      <text class="ai-btn-text">AI智能解卦</text>
+      <text class="ai-btn-cost">消耗5积分 · 针对你的问题深度分析</text>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-actions">
+    <view class="action-btn" bindtap="onRetryTap">
+      <text>再来一卦</text>
+    </view>
+    <view class="action-btn" bindtap="onHistoryTap">
+      <text>起卦记录</text>
+    </view>
+  </view>
+
+  <!-- 小提示 -->
+  <view class="hint-bar">
+    <text>{{hint}}</text>
+  </view>
+</view>

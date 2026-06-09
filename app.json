@@ -1,0 +1,20 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/lunar/lunar",
+    "pages/input/input",
+    "pages/animation/animation",
+    "pages/result/result",
+    "pages/airesult/airesult",
+    "pages/history/history"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#8B4513",
+    "navigationBarTitleText": "小六壬·掐指一算",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5E6D0",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

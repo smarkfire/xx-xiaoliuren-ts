@@ -1,0 +1,70 @@
+<view class="container">
+  <!-- 说明 -->
+  <view class="intro-card card">
+    <text class="intro-text">心中默念你的问题，然后输入三个数字：</text>
+  </view>
+
+  <!-- 三个数字输入 -->
+  <view class="input-card card">
+    <view class="input-row">
+      <text class="input-label">第1个数</text>
+      <input
+        class="input-field"
+        type="number"
+        maxlength="2"
+        placeholder="1-30"
+        value="{{num1}}"
+        data-field="num1"
+        bindinput="onInput"
+        bindblur="onBlur"
+      />
+    </view>
+    <view class="divider"></view>
+    <view class="input-row">
+      <text class="input-label">第2个数</text>
+      <input
+        class="input-field"
+        type="number"
+        maxlength="2"
+        placeholder="1-30"
+        value="{{num2}}"
+        data-field="num2"
+        bindinput="onInput"
+        bindblur="onBlur"
+      />
+    </view>
+    <view class="divider"></view>
+    <view class="input-row">
+      <text class="input-label">第3个数</text>
+      <input
+        class="input-field"
+        type="number"
+        maxlength="2"
+        placeholder="1-30"
+        value="{{num3}}"
+        data-field="num3"
+        bindinput="onInput"
+        bindblur="onBlur"
+      />
+    </view>
+  </view>
+
+  <view class="range-hint">
+    <text>范围：1-30 任意数字</text>
+  </view>
+
+  <!-- 起卦按钮 -->
+  <view class="btn-section">
+    <button class="btn-primary" bindtap="onStartTap">开始起卦</button>
+  </view>
+
+  <!-- 返回农历起卦 -->
+  <view class="back-link" bindtap="onBackTap">
+    <text>不确定？试试农历自动起卦</text>
+  </view>
+
+  <!-- 小提示 -->
+  <view class="hint-bar">
+    <text>{{hint}}</text>
+  </view>
+</view>

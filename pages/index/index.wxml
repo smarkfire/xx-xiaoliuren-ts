@@ -1,0 +1,95 @@
+<view class="container">
+  <!-- 标题 -->
+  <view class="title-section">
+    <text class="title">小六壬 · 掐指一算</text>
+  </view>
+
+  <!-- 掌诀图 -->
+  <view class="palm-card card">
+    <view class="palm-diagram">
+      <!-- 上排：留连 速喜 赤口 -->
+      <view class="palm-row palm-top">
+        <view class="palm-point point-liulian">
+          <text class="point-name">留连</text>
+        </view>
+        <view class="palm-point point-suxi">
+          <text class="point-name">速喜</text>
+        </view>
+        <view class="palm-point point-chikou">
+          <text class="point-name">赤口</text>
+        </view>
+      </view>
+      <!-- 中排：大安 (空) 小吉 -->
+      <view class="palm-row palm-mid">
+        <view class="palm-point point-daAn">
+          <text class="point-name">大安</text>
+        </view>
+        <view class="palm-center">
+          <view class="center-circle"></view>
+        </view>
+        <view class="palm-point point-xiaoji">
+          <text class="point-name">小吉</text>
+        </view>
+      </view>
+      <!-- 下排：空亡 -->
+      <view class="palm-row palm-bottom">
+        <view class="palm-point point-kongwang">
+          <text class="point-name">空亡</text>
+        </view>
+      </view>
+    </view>
+    <!-- 顺时针方向提示 -->
+    <view class="direction-hint">
+      <text class="direction-text">顺时针：大安→留连→速喜→赤口→小吉→空亡</text>
+    </view>
+  </view>
+
+  <!-- 日期信息 & 积分 -->
+  <view class="info-bar" wx:if="{{currentDate}}">
+    <text class="date-text">{{currentDate}} {{lunarDate}}</text>
+    <view class="credits-info" bindtap="onHistoryTap">
+      <text class="credits-icon">◆</text>
+      <text class="credits-num">{{credits}}</text>
+      <text class="credits-label">积分</text>
+    </view>
+  </view>
+
+  <!-- 起卦方式 -->
+  <view class="mode-section card">
+    <view class="section-title">起卦方式</view>
+    <view class="mode-options">
+      <view class="mode-item {{mode === 'lunar' ? 'mode-active' : ''}}" data-mode="lunar" bindtap="onModeChange">
+        <text>选择农历起卦</text>
+      </view>
+      <view class="mode-item {{mode === 'input' ? 'mode-active' : ''}}" data-mode="input" bindtap="onModeChange">
+        <text>随心报数起卦</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 测算分类 -->
+  <view class="category-section card">
+    <view class="section-title">测算分类</view>
+    <view class="category-grid">
+      <view
+        wx:for="{{categories}}"
+        wx:key="key"
+        class="category-item {{selectedCategory === item.key ? 'category-active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onCategoryTap"
+      >
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 起卦按钮 -->
+  <view class="btn-section">
+    <button class="btn-primary" bindtap="onStartTap">开始起卦</button>
+  </view>
+
+  <!-- 小提示 -->
+  <view class="hint-bar">
+    <text>{{hint}}</text>
+  </view>
+</view>

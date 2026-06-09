@@ -1,0 +1,53 @@
+<view class="container">
+  <!-- 顶部操作 -->
+  <view class="top-bar" wx:if="{{records.length > 0}}">
+    <text class="record-count">共 {{records.length}} 条记录</text>
+    <view class="clear-btn" bindtap="onClearTap">
+      <text>清空记录</text>
+    </view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="record-list" wx:if="{{records.length > 0}}">
+    <view class="record-item card" wx:for="{{records}}" wx:key="id">
+      <view class="record-header">
+        <text class="record-category">{{item.categoryName}}</text>
+        <text class="record-time">{{item.time}}</text>
+      </view>
+      <view class="record-guas">
+        <view class="record-gua">
+          <text class="gua-tag">月</text>
+          <text class="gua-name">{{item.monthGua}}</text>
+        </view>
+        <text class="gua-arrow">→</text>
+        <view class="record-gua">
+          <text class="gua-tag">日</text>
+          <text class="gua-name">{{item.dayGua}}</text>
+        </view>
+        <text class="gua-arrow">→</text>
+        <view class="record-gua">
+          <text class="gua-tag gua-tag-final">终</text>
+          <text class="gua-name gua-name-final">{{item.finalGua}}</text>
+        </view>
+      </view>
+      <view class="record-text">
+        <text>{{item.text}}</text>
+      </view>
+      <view class="record-delete" data-id="{{item.id}}" bindtap="onDeleteTap">
+        <text>删除</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{records.length === 0}}">
+    <text class="empty-icon">📜</text>
+    <text class="empty-text">暂无起卦记录</text>
+    <text class="empty-hint">起卦后记录会自动保存在这里</text>
+  </view>
+
+  <!-- 小提示 -->
+  <view class="hint-bar">
+    <text>{{hint}}</text>
+  </view>
+</view>

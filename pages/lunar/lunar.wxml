@@ -1,0 +1,57 @@
+<view class="container">
+  <!-- 说明 -->
+  <view class="intro-card card">
+    <text class="intro-text">选择农历月份、日子和时辰，开始起卦</text>
+  </view>
+
+  <!-- 选择器 -->
+  <view class="picker-card card">
+    <!-- 月份 -->
+    <view class="picker-row">
+      <text class="picker-label">农历月份</text>
+      <picker mode="selector" range="{{months}}" value="{{selectedMonth - 1}}" bindchange="bindMonthChange">
+        <view class="picker-value">
+          <text class="picker-num">{{selectedMonth}}月</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="divider"></view>
+
+    <!-- 日子 -->
+    <view class="picker-row">
+      <text class="picker-label">农历日子</text>
+      <picker mode="selector" range="{{days}}" value="{{selectedDay - 1}}" bindchange="bindDayChange">
+        <view class="picker-value">
+          <text class="picker-num">{{selectedDay}}日</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="divider"></view>
+
+    <!-- 时辰 -->
+    <view class="picker-row">
+      <text class="picker-label">时辰</text>
+      <picker mode="selector" range="{{hours}}" range-key="name" value="{{selectedHour - 1}}" bindchange="bindHourChange">
+        <view class="picker-value">
+          <text class="picker-num">{{hours[selectedHour - 1].name}}</text>
+          <text class="picker-time">{{hours[selectedHour - 1].time}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 起卦按钮 -->
+  <view class="btn-section">
+    <button class="btn-primary" bindtap="onStartTap">开始起卦</button>
+  </view>
+
+  <!-- 小提示 -->
+  <view class="hint-bar">
+    <text>{{hint}}</text>
+  </view>
+</view>

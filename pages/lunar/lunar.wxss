@@ -1,0 +1,66 @@
+/* 农历选择页样式 */
+.container {
+  padding: 30rpx;
+  padding-bottom: 40rpx;
+}
+
+.intro-card {
+  margin-bottom: 24rpx;
+  text-align: center;
+}
+
+.intro-text {
+  font-size: 30rpx;
+  color: var(--color-text);
+}
+
+.picker-card {
+  margin-bottom: 30rpx;
+  padding: 10rpx 30rpx;
+}
+
+.picker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+}
+
+.picker-label {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: var(--color-primary);
+}
+
+.picker-value {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.picker-num {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: var(--color-text);
+}
+
+.picker-time {
+  font-size: 22rpx;
+  color: var(--color-text-light);
+}
+
+.picker-arrow {
+  font-size: 20rpx;
+  color: var(--color-text-light);
+}
+
+.btn-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30rpx;
+}
+
+.hint-bar {
+  margin-top: 0;
+}

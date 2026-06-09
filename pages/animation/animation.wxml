@@ -1,0 +1,69 @@
+<view class="container">
+  <!-- 步骤提示 -->
+  <view class="step-bar">
+    <text class="step-text">{{stepLabel}}</text>
+  </view>
+
+  <!-- 掌诀图 -->
+  <view class="palm-card">
+    <view class="palm-diagram">
+      <!-- 上排：留连 速喜 赤口 -->
+      <view class="palm-row palm-top">
+        <view class="palm-point point-liulian {{activeIndex === 1 ? 'point-active' : ''}}">
+          <text class="point-name">留连</text>
+          <view class="light-dot" wx:if="{{activeIndex === 1}}"></view>
+        </view>
+        <view class="palm-point point-suxi {{activeIndex === 2 ? 'point-active' : ''}}">
+          <text class="point-name">速喜</text>
+          <view class="light-dot" wx:if="{{activeIndex === 2}}"></view>
+        </view>
+        <view class="palm-point point-chikou {{activeIndex === 3 ? 'point-active' : ''}}">
+          <text class="point-name">赤口</text>
+          <view class="light-dot" wx:if="{{activeIndex === 3}}"></view>
+        </view>
+      </view>
+      <!-- 中排：大安 (空) 小吉 -->
+      <view class="palm-row palm-mid">
+        <view class="palm-point point-daAn {{activeIndex === 0 ? 'point-active' : ''}}">
+          <text class="point-name">大安</text>
+          <view class="light-dot" wx:if="{{activeIndex === 0}}"></view>
+        </view>
+        <view class="palm-center">
+          <view class="center-circle"></view>
+        </view>
+        <view class="palm-point point-xiaoji {{activeIndex === 4 ? 'point-active' : ''}}">
+          <text class="point-name">小吉</text>
+          <view class="light-dot" wx:if="{{activeIndex === 4}}"></view>
+        </view>
+      </view>
+      <!-- 下排：空亡 -->
+      <view class="palm-row palm-bottom">
+        <view class="palm-point point-kongwang {{activeIndex === 5 ? 'point-active' : ''}}">
+          <text class="point-name">空亡</text>
+          <view class="light-dot" wx:if="{{activeIndex === 5}}"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 三步进度 -->
+  <view class="progress-section">
+    <view class="progress-item {{step >= 1 ? 'progress-done' : ''}}">
+      <view class="progress-dot"></view>
+      <text class="progress-label">月位</text>
+      <text class="progress-gua" wx:if="{{step >= 2}}">{{monthGua.name}}</text>
+    </view>
+    <view class="progress-line {{step >= 2 ? 'line-active' : ''}}"></view>
+    <view class="progress-item {{step >= 2 ? 'progress-done' : ''}}">
+      <view class="progress-dot"></view>
+      <text class="progress-label">日位</text>
+      <text class="progress-gua" wx:if="{{step >= 3}}">{{dayGua.name}}</text>
+    </view>
+    <view class="progress-line {{step >= 3 ? 'line-active' : ''}}"></view>
+    <view class="progress-item {{step >= 3 ? 'progress-done' : ''}}">
+      <view class="progress-dot"></view>
+      <text class="progress-label">时位</text>
+      <text class="progress-gua" wx:if="{{step >= 4}}">{{finalGua.name}}</text>
+    </view>
+  </view>
+</view>
